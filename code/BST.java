@@ -205,5 +205,15 @@ public class BST<K extends Comparable<K>, T> implements IBST<K,T> {
     return count;
   }
 
+  // Bonus (optional) inserts keys[low..high] so the tree comes out balanced.
+  public static <K extends Comparable<K>, T> void insertBalanced(IBST<K, T> tree, K[] keys, T[] data, int low, int high){
+    if(low > high)
+      return;
+
+    int mid = (low + high) / 2;
+    tree.insert(keys[mid], data[mid]);                 // The middle becomes the root of this part.
+    insertBalanced(tree, keys, data, low, mid - 1);    // Left half.
+    insertBalanced(tree, keys, data, mid + 1, high);   // Right half.
+  }
   
 }
