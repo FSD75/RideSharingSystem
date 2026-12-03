@@ -1,9 +1,9 @@
 public class Rider extends Person implements IRider{ // Class Rider inheriting from Person implementing IRider.
   // Rider's attributes.
-  private String email;
-  private String homeCity;
+  private final String email;
+  private final String homeCity;
 
-  public Rider(int id, String name, String phoneNumber, String email, String homeCity){ // The inherited constructor and initializing rider's info.
+  public Rider(int id, String name, String email, String phoneNumber, String homeCity){ // The inherited constructor and initializing rider's info.
     super(id, name, phoneNumber);
     this.email = email;
     this.homeCity = homeCity;
@@ -13,16 +13,8 @@ public class Rider extends Person implements IRider{ // Class Rider inheriting f
     return email;
   }
 
-  public void setEmail(String email){ // Updates rider's email.
-    this.email = email;
-  }
-
   public String getHomeCity(){ // Returns rider's home city.
     return homeCity;
-  }
-
-  public void setHomeCity(String homeCity){ // Updates rider's home city.
-    this.homeCity = homeCity;
   }
 
   @Override
